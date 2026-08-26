@@ -1,190 +1,91 @@
-# 🚀 QRISin — QRIS Dynamic Generator (Nominal)
+# ⚡ QRISin — Universal Dynamic QRIS Generator & REST API
 
-Dibuat oleh [Wanndev](https://github.com/sofwanrsd)
+QRISin adalah platform web modern dan API terbuka untuk mengubah **QRIS Statis** (Bank Indonesia / ASPI) menjadi **QRIS Dinamis** dengan nominal transaksi terkunci otomatis secara realtime.
 
-QRISin adalah aplikasi web open-source berbasis **Next.js** yang digunakan untuk:
-
-- Mengupload gambar QRIS statis
-- Membaca RAW QRIS dari gambar (menggunakan jsQR)
-- Menambahkan nominal (TAG 54)
-- Mengubah QRIS statis menjadi **QRIS Dinamis Valid BI**
-- Menghasilkan QR PNG siap-scan
-- Mendukung Dark Mode & tampilan responsif Bootstrap
-
-Project ini cocok untuk:
-
-- Website auto-pembayaran
-- Bot Telegram Payment
-- Online Shop otomatis
-- Sistem kasir digital
-- Developer QRIS tools
+Mendukung semua bank & e-wallet di Indonesia: **BCA, Mandiri, BRI, BNI, BSI, Bank Jago, CIMB, Seabank, Dana, GoPay, OVO, ShopeePay, LinkAja, AstraPay**, dan lainnya.
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Fitur & Keunggulan
 
-### ✔ Convert QRIS Biasa → QRIS Dinamis (Nominal)
+- 🎨 **Modern Design & 2 Mode (Dark / Light)**: Dukungan switch mode otomatis dan disimpan di local storage.
+- 📱 **100% Fully Responsive**: Optimal di smartphone, tablet, laptop, hingga layar monitor lebar.
+- 🖼️ **Client-side QR Image Decoder**: Decode gambar QRIS langsung di browser tanpa upload data sensitif ke server.
+- 🚀 **REST API Lengkap & Terbuka**: Dukungan `POST` dan `GET` request, dilengkapi CORS enabled untuk integrasi mudah di aplikasi lain.
+- 🧪 **Interactive API Playground**: Uji coba endpoint langsung dari halaman dokumentasi web.
+- 💻 **Multi-language Snippets**: Contoh integrasi cURL, Node.js, Python, PHP, dan Go.
+- 🛡️ **Valid EMVCo & ASPI**: Algoritma CRC16-CCITT-FALSE presisi standard nasional QRIS.
 
-Menggunakan algoritma:
+---
 
-- Ubah Tag `01` → `12`
-- Tambah tag nominal `54xx[nominal]`
-- CRC16 dihitung ulang (CRC16-CCITT-FALSE)
-- Struktur QRIS asli merchant **tidak diubah**
+## 🛠️ Tech Stack
 
-### ✔ Upload Gambar QRIS (PNG/JPG)
+- **Framework**: Next.js (React 18)
+- **Styling**: CSS Design System dengan CSS Variables & Dark Mode support
+- **QR Engine**: `jsqr` (Decoder gambar QR) & `qrcode` (Generator PNG & SVG)
+- **Standard**: EMVCo QR Code Specification / ASPI (Asosiasi Sistem Pembayaran Indonesia)
 
-Gambar dibaca dengan `jsQR` untuk menghasilkan RAW QRIS.
+---
 
-### ✔ API Endpoint
+## 🚀 Memulai (Local Development)
 
-Endpoint bawaan:
+1. Clone repositori:
+   ```bash
+   git clone https://github.com/sofwanrsd/qrisin.git
+   cd qrisin
+   ```
 
-## POST /api/generate
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Contoh Body:
+3. Jalankan development server:
+   ```bash
+   npm run dev
+   ```
 
+4. Buka di browser: `http://localhost:3000`
+
+---
+
+## 📡 Dokumentasi API
+
+### Endpoint: `POST /api/generate`
+
+#### Request Body (JSON)
 ```json
 {
-  "qris_raw": "000201010212...",
-  "amount": "15000"
+  "qris_raw": "00020101021126600014ID.LINKAJA.WWW01189360000000000000005204581253033605802ID5915Toko Serba Bisa6007Jakarta6105123406304ABCD",
+  "amount": 25000
 }
 ```
 
-Contoh Response:
-
-```
+#### Response (200 OK)
+```json
 {
   "status": true,
-  "qris_dynamic": "000201010212...",
-  "qr_png": "data:image/png;base64,..."
+  "code": 200,
+  "message": "Berhasil membuat QRIS dinamis",
+  "data": {
+    "amount": 25000,
+    "formatted_amount": "Rp 25.000",
+    "merchant_name": "Toko Serba Bisa",
+    "merchant_city": "Jakarta",
+    "qris_dynamic": "000201010212...5405250005802ID...6304XXXX",
+    "qr_png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+    "qr_svg": "<svg xmlns=...",
+    "metadata": {
+      "tag_length": 142,
+      "type": "DYNAMIC",
+      "currency": "IDR"
+    }
+  }
 }
 ```
 
-## ✔ Modern UI (Bootstrap 5 + Dark Mode)
+---
 
-Navbar premium
-Layout rapi & responsif
-Tombol Dark Mode / Light Mode
-Footer dengan branding
+## 📄 Lisensi
 
-## ✔ Tidak menyimpan data
-
-Aplikasi ini sepenuhnya client-side untuk input gambar dan tidak menyimpan data QR apa pun.
-
-## 🛠️ Teknologi
-
-Next.js 14 (Pages Router)
-Bootstrap 5 (CDN)
-jsQR — membaca QR dari gambar
-qrcode — membuat QR PNG Base64
-Custom CRC16 — valid untuk standard QRIS (EMV)
-React Hooks
-
-## 📦 Instalasi
-
-1. Clone repository
-
-```
-git clone https://github.com/sofwanrsd/qrisin
-cd qrisin
-```
-
-2. Install dependencies
-
-```
-npm install
-```
-
-3. Jalankan development server
-
-```
-npm run dev
-```
-
-Running :
-
-```
-http://localhost:3000
-```
-
-## 📁 Struktur Project
-
-```
-qrisin/
-│
-├─ core/
-│   └─ qris.js            # Logic QRIS: nominal, tag, CRC
-│
-├─ pages/
-│   ├─ layout.js          # Navbar, Dark Mode, Footer
-│   ├─ index.js           # Halaman utama
-│   ├─ docs.js            # Dokumentasi API
-│   └─ api/
-│       └─ generate.js    # API QRIS Dynamic Generator
-│
-├─ styles/
-│   └─ globals.css
-│
-├─ public/
-│   └─ favicon.ico
-│
-├─ package.json
-└─ next.config.js
-```
-
-## 📡 API Documentation (Singkat)
-
-### POST /api/generate
-
-Request:
-
-```
-{
-  "qris_raw": "000201010211...",
-  "amount": "10000"
-}
-```
-
-Response:
-
-```
-{
-  "status": true,
-  "qris_dynamic": "000201010212...",
-  "qr_png": "data:image/png;base64,..."
-}
-```
-
-Jika error:
-
-```
-{
-  "status": false,
-  "error": "QRIS tidak valid"
-}
-```
-
-## 🔐 Validasi QRIS
-
-QRIS dinamis yang dihasilkan:
-
-- Valid EMV
-- Menggunakan CRC16-CCITT-FALSE
-- Bisa discan: Dana, OVO, ShopeePay, Gopay, BCA, BRI, Mandiri, dll.
-
-## 🌙 Dark Mode
-
-- Disimpan ke localStorage
-- Tersedia tombol toggle di navbar
-- Semua halaman ikut berubah
-
-## 🧑‍💻 Kontribusi
-
-- Pull Request sangat diterima.
-- Jika ingin menambah fitur baru
-
-📄 Lisensi
-MIT License
-Created by Wanndev
-© 2025 QRISin
+Distributed under the MIT License. Created by [Wanndev](https://github.com/sofwanrsd).
