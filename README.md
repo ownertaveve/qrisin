@@ -31,7 +31,7 @@ Mendukung semua bank & e-wallet di Indonesia: **BCA, Mandiri, BRI, BNI, BSI, Ban
 
 1. Clone repositori:
    ```bash
-   git clone https://github.com/mikir2x/qrisin.git
+   git clone https://github.com/ownertaveve/qrisin.git
    cd qrisin
    ```
 
@@ -88,4 +88,4 @@ Mendukung semua bank & e-wallet di Indonesia: **BCA, Mandiri, BRI, BNI, BSI, Ban
 
 ## 📄 Lisensi
 
-Distributed under the MIT License. Created by [mikir2x](https://github.com/mikir2x).
+Distributed under the MIT License. Created by [ownertaveve](https://github.com/ownertaveve).

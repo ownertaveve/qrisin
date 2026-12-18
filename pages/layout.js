@@ -133,7 +133,7 @@ export default function Layout({ children }) {
               </button>
 
               <a
-                href="https://github.com/mikir2x/qrisin"
+                href="https://github.com/ownertaveve/qrisin"
                 target="_blank"
                 rel="noreferrer"
                 className="nav-cta-btn"
@@ -218,7 +218,7 @@ export default function Layout({ children }) {
                 API Dokumentasi & Playground
               </Link>
               <a
-                href="https://github.com/mikir2x/qrisin"
+                href="https://github.com/ownertaveve/qrisin"
                 target="_blank"
                 rel="noreferrer"
                 className="nav-cta-btn"
@@ -266,7 +266,7 @@ export default function Layout({ children }) {
                 Dokumentasi API
               </Link>
               <a
-                href="https://github.com/mikir2x/qrisin"
+                href="https://github.com/ownertaveve/qrisin"
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.9rem", fontWeight: 500 }}
@@ -292,12 +292,12 @@ export default function Layout({ children }) {
             <div>
               © {new Date().getFullYear()} <strong>QRISin</strong>. Developed with ❤️ by{" "}
               <a
-                href="https://github.com/mikir2x"
+                href="https://github.com/ownertaveve"
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: "var(--primary)", fontWeight: 600, textDecoration: "none" }}
               >
-                mikir2x
+                ownertaveve
               </a>
             </div>
             <div>
